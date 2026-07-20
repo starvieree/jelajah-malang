@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://jelajahmalang.vercel.app/sitemap.xml
+Sitemap: https://jelajah-malang.vercel.app/sitemap.xml
