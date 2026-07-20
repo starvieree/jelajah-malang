@@ -39,14 +39,559 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 
   <!-- Vendor CSS -->
   <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link rel="preload" href="assets/vendor/bootstrap-icons/bootstrap-icons.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"></noscript>
 
   <!-- Main CSS -->
-  <link href="assets/css/style.css" rel="stylesheet">
+  <style>/* =========================================================
+   JELAJAH MALANG — stylesheet
+   Palet: hijau hutan pegunungan + terakota atap kolonial
+   Tipografi: Fraunces (display) + Plus Jakarta Sans (teks)
+   ========================================================= */
+
+:root{
+  --forest:#1F3D31;
+  --forest-2:#2F5744;
+  --forest-light:#6E9678;
+  --terracotta:#C1652F;
+  --terracotta-dark:#96481F;
+  --gold:#D9A441;
+  --cream:#F6F1E7;
+  --cream-2:#EFE7D6;
+  --ink:#20241D;
+  --ink-soft:#4B5147;
+  --line:#E1D8C4;
+  --white:#FFFFFF;
+
+  --font-display:"Fraunces", "Georgia", serif;
+  --font-body:"Plus Jakarta Sans", "Segoe UI", sans-serif;
+
+  --radius-lg:22px;
+  --radius-md:14px;
+  --radius-sm:8px;
+  --shadow-soft:0 20px 45px -20px rgba(20,30,20,.35);
+  --shadow-tight:0 8px 20px -10px rgba(20,30,20,.3);
+}
+
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+ul{margin:0;padding:0;list-style:none;}
+h1,h2,h3,h4,h5{
+  font-family:var(--font-display);
+  color:var(--forest);
+  line-height:1.15;
+  margin:0 0 .5em;
+  font-weight:600;
+}
+p{margin:0 0 1em;}
+.container{width:min(1180px, 92%);margin-inline:auto;}
+.container-narrow{width:min(820px,92%);margin-inline:auto;}
+section{padding:96px 0;}
+@media (max-width:768px){ section{padding:64px 0;} }
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--font-body);
+  font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terracotta-dark);font-weight:700;
+  margin-bottom:14px;
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--terracotta);display:inline-block;}
+
+.section-head{max-width:640px;margin-bottom:48px;}
+.section-head.center{margin-inline:auto;text-align:center;}
+.section-head h2{font-size:clamp(1.8rem,3.2vw,2.6rem);}
+.section-head p{color:var(--ink-soft);font-size:1.05rem;}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 28px;border-radius:999px;
+  font-weight:700;font-size:.95rem;
+  border:2px solid transparent;cursor:pointer;
+  transition:.25s ease;white-space:nowrap;
+}
+.btn-primary{background:var(--terracotta-dark);color:var(--white);}
+.btn-primary:hover{background:#7a3a19;transform:translateY(-2px);}
+.btn-outline{border-color:var(--forest);color:var(--forest);background:transparent;}
+.btn-outline:hover{background:var(--forest);color:var(--white);transform:translateY(-2px);}
+.btn-light{background:var(--cream);color:var(--forest);}
+.btn-light:hover{background:var(--white);transform:translateY(-2px);}
+.btn-sm{padding:10px 20px;font-size:.85rem;}
+.btn-block{width:100%;justify-content:center;}
+
+/* ---------- header ---------- */
+#header{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  background:rgba(246,241,231,.97);
+  border-bottom:1px solid rgba(31,61,49,.08);
+  transition:.3s;
+}
+#header .header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;
+}
+.brand{display:flex;align-items:center;gap:10px;}
+.brand .mark{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--forest);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1.1rem;
+  flex:none;
+}
+.brand .word{font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:var(--forest);white-space:nowrap;}
+.brand .word span{color:var(--terracotta);}
+
+.navmenu ul{display:flex;align-items:center;gap:34px;}
+.navmenu a{
+  font-weight:600;font-size:.95rem;color:var(--ink);
+  position:relative;padding:6px 0;
+}
+.navmenu a::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--terracotta);transition:.25s;
+}
+.navmenu a:hover::after,.navmenu a.active::after{width:100%;}
+.navmenu a.active{color:var(--terracotta-dark);}
+.header-cta{display:flex;align-items:center;gap:18px;}
+.mobile-toggle{display:none;font-size:1.5rem;color:var(--forest);cursor:pointer;background:none;border:none;}
+
+@media (max-width:991px){
+  .navmenu{
+    position:fixed;top:0;right:0;bottom:0;left:30%;background:var(--forest);
+    padding:100px 30px 30px;transform:translateX(100%);
+    transition:.35s ease;z-index:998;overflow-y:auto;
+  }
+  .navmenu.open{transform:translateX(0);}
+  .navmenu ul{flex-direction:column;align-items:flex-start;gap:22px;}
+  .navmenu a{color:var(--cream);font-size:1.1rem;}
+  .mobile-toggle{display:block;}
+  .header-cta .btn-primary{padding:10px 16px;font-size:.82rem;}
+}
+@media (max-width:480px){
+  .brand .word{font-size:1.05rem;}
+  .brand .mark{width:34px;height:34px;font-size:.95rem;}
+  .header-cta .btn-primary span{display:none;}
+  .header-cta{gap:10px;}
+}
+
+/* ---------- hero (page banner, non-home) ---------- */
+.page-hero{
+  position:relative;margin-top:76px;padding:120px 0 90px;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  color:var(--white);
+}
+.page-hero .eyebrow{color:var(--gold);}
+.page-hero .eyebrow::before{background:var(--gold);}
+.page-hero h1{color:var(--white);font-size:clamp(2.2rem,4.5vw,3.4rem);}
+.page-hero p{color:rgba(255,255,255,.85);font-size:1.1rem;max-width:640px;}
+.breadcrumb-row{display:flex;gap:8px;align-items:center;font-size:.9rem;color:rgba(255,255,255,.75);margin-bottom:18px;}
+.breadcrumb-row a{color:rgba(255,255,255,.75);}
+.breadcrumb-row a:hover{color:var(--gold);}
+
+/* ---------- home hero ---------- */
+.home-hero{
+  position:relative;margin-top:0;padding-top:170px;padding-bottom:110px;
+  background-size:cover;background-position:center;background-repeat:no-repeat;
+  color:var(--white);overflow:hidden;
+}
+.home-hero .container{position:relative;z-index:2;}
+.home-hero h1{
+  color:var(--white);font-size:clamp(2.5rem,5.4vw,4.2rem);
+  max-width:760px;
+}
+.home-hero .lead{color:rgba(255,255,255,.88);font-size:1.15rem;max-width:560px;}
+.home-hero .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;}
+.hero-stats{
+  display:flex;gap:40px;margin-top:64px;flex-wrap:wrap;
+  border-top:1px solid rgba(255,255,255,.22);padding-top:28px;
+}
+.hero-stats .stat b{font-family:var(--font-display);font-size:2rem;color:var(--gold);display:block;}
+.hero-stats .stat span{font-size:.85rem;color:rgba(255,255,255,.8);}
+
+/* ---------- about / split sections ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;}
+@media (max-width:900px){.split{grid-template-columns:1fr;gap:36px;}}
+.split img{border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);}
+.split.reverse .split-media{order:2;}
+.feature-list{margin-top:22px;}
+.feature-list li{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;}
+.feature-list i{color:var(--terracotta);font-size:1.2rem;margin-top:2px;}
+
+.media-frame{position:relative;}
+.media-badge{
+  position:absolute;bottom:-24px;left:-24px;background:var(--white);
+  border-radius:var(--radius-md);padding:18px 22px;box-shadow:var(--shadow-tight);
+  display:flex;gap:12px;align-items:center;
+}
+.media-badge i{font-size:1.6rem;color:var(--gold);}
+.media-badge b{display:block;font-family:var(--font-display);font-size:1.1rem;}
+.media-badge span{font-size:.8rem;color:var(--ink-soft);}
+@media (max-width:600px){.media-badge{left:8px;bottom:-18px;padding:12px 16px;}}
+
+/* ---------- icon feature cards ---------- */
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+@media (max-width:900px){.feature-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.feature-grid{grid-template-columns:1fr;}}
+.feature-card{
+  background:var(--white);border-radius:var(--radius-lg);
+  padding:36px 30px;box-shadow:var(--shadow-tight);
+  border:1px solid var(--line);transition:.25s;
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);}
+.feature-card .ic{
+  width:56px;height:56px;border-radius:16px;background:var(--cream-2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--terracotta);font-size:1.5rem;margin-bottom:20px;
+}
+.feature-card h3{font-size:1.15rem;}
+.feature-card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0;}
+
+/* ---------- destination cards ---------- */
+.dest-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+.dest-toolbar button{
+  padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--white);font-weight:600;font-size:.85rem;cursor:pointer;
+  color:var(--ink-soft);transition:.2s;
+}
+.dest-toolbar button.active,.dest-toolbar button:hover{
+  background:var(--forest);border-color:var(--forest);color:var(--white);
+}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+@media (max-width:991px){.dest-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.dest-grid{grid-template-columns:1fr;}}
+.dest-card{
+  background:var(--white);border-radius:var(--radius-lg);overflow:hidden;
+  box-shadow:var(--shadow-tight);transition:.3s;display:flex;flex-direction:column;
+  border:1px solid var(--line);
+}
+.dest-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-soft);}
+.dest-card .thumb{position:relative;aspect-ratio:4/3;overflow:hidden;}
+.dest-card .thumb img{width:100%;height:100%;object-fit:cover;transition:.4s;}
+.dest-card:hover .thumb img{transform:scale(1.08);}
+.dest-card .tag{
+  position:absolute;top:14px;left:14px;background:var(--terracotta);
+  color:var(--white);padding:5px 14px;border-radius:999px;font-size:.72rem;
+  font-weight:700;letter-spacing:.03em;
+}
+.dest-card .body{padding:24px;flex:1;display:flex;flex-direction:column;}
+.dest-card h3{font-size:1.2rem;margin-bottom:8px;}
+.dest-card p{color:var(--ink-soft);font-size:.92rem;flex:1;}
+.dest-card .meta{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--line);padding-top:16px;margin-top:10px;
+}
+.dest-card .loc{font-size:.82rem;color:var(--ink-soft);display:flex;gap:6px;align-items:center;}
+.dest-card .explore{
+  font-weight:700;font-size:.85rem;color:var(--terracotta-dark);
+  display:flex;align-items:center;gap:5px;
+}
+.dest-card .explore i{transition:.2s;}
+.dest-card:hover .explore i{transform:translateX(4px);}
+
+/* ---------- gallery ---------- */
+.gallery-grid{
+  columns:3 260px;column-gap:22px;
+}
+@media (max-width:768px){.gallery-grid{columns:2 200px;}}
+@media (max-width:480px){.gallery-grid{columns:1;}}
+.gallery-item{
+  break-inside:avoid;margin-bottom:22px;border-radius:var(--radius-md);
+  overflow:hidden;position:relative;box-shadow:var(--shadow-tight);
+  cursor:zoom-in;
+}
+.gallery-item img{width:100%;display:block;transition:.4s;}
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-item .cap{
+  position:absolute;inset:auto 0 0 0;padding:16px;
+  background:linear-gradient(0deg,rgba(15,22,18,.85),transparent);
+  color:var(--white);opacity:0;transition:.25s;
+}
+.gallery-item:hover .cap{opacity:1;}
+.gallery-item .cap b{display:block;font-size:.92rem;}
+.gallery-item .cap span{font-size:.74rem;color:var(--gold);}
+
+/* lightbox */
+#lightbox{
+  position:fixed;inset:0;background:rgba(10,14,10,.92);z-index:1200;
+  display:none;align-items:center;justify-content:center;padding:30px;
+}
+#lightbox.open{display:flex;}
+#lightbox img{max-width:min(900px,92vw);max-height:82vh;border-radius:12px;}
+#lightbox .lb-cap{color:var(--cream);text-align:center;margin-top:14px;}
+#lightbox .lb-close{
+  position:absolute;top:24px;right:28px;color:var(--white);font-size:2rem;
+  background:none;border:none;cursor:pointer;
+}
+#lightbox .lb-nav{
+  position:absolute;top:50%;transform:translateY(-50%);
+  background:rgba(255,255,255,.12);border:none;color:var(--white);
+  width:46px;height:46px;border-radius:50%;font-size:1.3rem;cursor:pointer;
+}
+#lightbox .lb-prev{left:22px;} #lightbox .lb-next{right:22px;}
+
+/* ---------- testimonials ---------- */
+.testi-wrap{position:relative;max-width:800px;margin:0 auto;}
+.testi-slide{
+  background:var(--white);border-radius:var(--radius-lg);
+  padding:48px;box-shadow:var(--shadow-tight);text-align:center;
+  display:none;
+}
+.testi-slide.active{display:block;}
+.testi-slide i.bi-quote{font-size:2rem;color:var(--gold);}
+.testi-slide p{font-size:1.1rem;color:var(--ink-soft);font-style:italic;}
+.testi-slide img{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;}
+.testi-slide h3{margin-bottom:2px;}
+.testi-slide span{font-size:.85rem;color:var(--ink-soft);}
+.testi-stars{color:var(--gold);margin-bottom:14px;}
+.testi-dots{display:flex;justify-content:center;gap:6px;margin-top:26px;}
+.testi-dots button{
+  width:24px;height:24px;border-radius:50%;border:none;background:transparent;
+  cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;
+}
+.testi-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:.2s;}
+.testi-dots button.active::before{background:var(--terracotta);}
+
+/* ---------- FAQ accordion ---------- */
+.faq-tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap;}
+.faq-tabs button{
+  padding:10px 22px;border-radius:999px;border:1.5px solid var(--line);
+  background:var(--white);font-weight:700;font-size:.85rem;cursor:pointer;color:var(--ink-soft);
+}
+.faq-tabs button.active{background:var(--forest);border-color:var(--forest);color:var(--white);}
+.faq-panel{display:none;}
+.faq-panel.active{display:block;}
+.faq-item{border:1px solid var(--line);border-radius:var(--radius-md);margin-bottom:14px;overflow:hidden;background:var(--white);}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:20px 24px;cursor:pointer;font-weight:700;color:var(--forest);
+}
+.faq-q i{transition:.25s;color:var(--terracotta);flex:none;}
+.faq-item.open .faq-q i{transform:rotate(180deg);}
+.faq-a{max-height:0;overflow:hidden;transition:.3s ease;padding:0 24px;color:var(--ink-soft);}
+.faq-item.open .faq-a{max-height:260px;padding:0 24px 22px;}
+
+/* ---------- CTA banner ---------- */
+.cta-banner{
+  background:var(--forest);color:var(--white);border-radius:var(--radius-lg);
+  padding:64px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-banner h2{color:var(--white);}
+.cta-banner p{color:rgba(255,255,255,.82);max-width:600px;margin-inline:auto;}
+.cta-banner .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+.cta-stats{display:flex;justify-content:center;gap:56px;margin-top:50px;flex-wrap:wrap;}
+.cta-stats b{font-family:var(--font-display);font-size:2.2rem;color:var(--gold);display:block;}
+.cta-stats span{font-size:.82rem;color:rgba(255,255,255,.75);}
+
+/* ---------- blog ---------- */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;}
+@media (max-width:991px){.blog-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.blog-grid{grid-template-columns:1fr;}}
+.blog-card{background:var(--white);border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-tight);border:1px solid var(--line);transition:.25s;}
+.blog-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-soft);}
+.blog-card .thumb{aspect-ratio:16/10;overflow:hidden;}
+.blog-card .thumb img{width:100%;height:100%;object-fit:cover;}
+.blog-card .body{padding:24px;}
+.blog-card .meta{display:flex;gap:16px;font-size:.78rem;color:var(--ink-soft);margin-bottom:10px;}
+.blog-card h3{font-size:1.15rem;}
+.blog-card p{color:var(--ink-soft);font-size:.92rem;}
+.blog-card .readmore{font-weight:700;font-size:.85rem;color:var(--terracotta-dark);}
+
+article.article-body h2{margin-top:1.6em;font-size:1.5rem;}
+article.article-body h3{margin-top:1.3em;font-size:1.2rem;}
+article.article-body p{color:var(--ink-soft);font-size:1.03rem;}
+article.article-body ul{margin:0 0 1.2em;padding-left:1.2em;list-style:disc;color:var(--ink-soft);}
+article.article-body li{margin-bottom:.4em;}
+article.article-body blockquote{
+  border-left:4px solid var(--terracotta);margin:1.8em 0;padding:6px 0 6px 22px;
+  font-style:italic;color:var(--forest);font-family:var(--font-display);font-size:1.2rem;
+}
+.share-row{display:flex;align-items:center;gap:14px;margin-top:36px;padding-top:24px;border-top:1px solid var(--line);}
+.share-row a{
+  width:38px;height:38px;border-radius:50%;background:var(--cream-2);
+  display:flex;align-items:center;justify-content:center;color:var(--forest);
+}
+.share-row a:hover{background:var(--forest);color:var(--white);}
+
+/* ---------- stats strip ---------- */
+.stats-strip{background:var(--cream-2);border-radius:var(--radius-lg);padding:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center;}
+@media (max-width:768px){.stats-strip{grid-template-columns:repeat(2,1fr);}}
+.stats-strip b{font-family:var(--font-display);font-size:2rem;color:var(--forest);display:block;}
+.stats-strip span{font-size:.85rem;color:var(--ink-soft);}
+
+/* ---------- timeline (about page) ---------- */
+.timeline{position:relative;padding-left:36px;border-left:2px solid var(--line);}
+.timeline-item{position:relative;padding-bottom:36px;}
+.timeline-item::before{
+  content:"";position:absolute;left:-42px;top:2px;width:14px;height:14px;
+  border-radius:50%;background:var(--terracotta);border:3px solid var(--cream);
+}
+.timeline-item h3{font-size:1.05rem;margin-bottom:4px;}
+.timeline-item span.yr{color:var(--terracotta-dark);font-weight:700;font-size:.85rem;}
+.timeline-item p{color:var(--ink-soft);margin-bottom:0;}
+
+/* ---------- forms ---------- */
+.form-control{
+  width:100%;padding:14px 16px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--line);background:var(--white);font-family:var(--font-body);
+  font-size:.95rem;color:var(--ink);
+}
+.form-control:focus{outline:none;border-color:var(--terracotta);}
+label{font-weight:700;font-size:.85rem;color:var(--forest);margin-bottom:6px;display:block;}
+.form-row{margin-bottom:20px;}
+.form-msg{padding:14px 18px;border-radius:var(--radius-sm);font-size:.9rem;margin-top:16px;display:none;}
+.form-msg.ok{display:block;background:#DCEEE0;color:var(--forest);}
+
+/* ---------- info cards (contact page) ---------- */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+@media (max-width:768px){.info-grid{grid-template-columns:1fr;}}
+.info-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);padding:28px;text-align:center;}
+.info-card i{font-size:1.6rem;color:var(--terracotta);margin-bottom:12px;display:block;}
+.info-card h3{margin-bottom:6px;}
+.info-card p{color:var(--ink-soft);font-size:.9rem;margin-bottom:0;}
+
+.map-frame{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-tight);border:1px solid var(--line);}
+.map-frame iframe{width:100%;height:420px;border:0;display:block;}
+
+/* ---------- breadcrumb detail meta ---------- */
+.detail-meta{display:flex;flex-wrap:wrap;gap:26px;margin:26px 0 6px;}
+.detail-meta .item{display:flex;gap:10px;align-items:flex-start;}
+.detail-meta i{color:var(--terracotta);font-size:1.2rem;margin-top:2px;}
+.detail-meta b{display:block;font-size:.85rem;color:var(--forest);}
+.detail-meta span{font-size:.85rem;color:var(--ink-soft);}
+.page-hero .detail-meta i{color:var(--gold);}
+.page-hero .detail-meta b{color:rgba(255,255,255,.95);}
+.page-hero .detail-meta span{color:rgba(255,255,255,.78);}
+
+.sidebar-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px;margin-bottom:24px;}
+.sidebar-card h3{font-size:1rem;margin-bottom:16px;}
+.sidebar-list li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.9rem;}
+.sidebar-list li:last-child{border-bottom:none;}
+.sidebar-list span{color:var(--ink-soft);}
+.related-mini{display:flex;gap:12px;margin-bottom:14px;align-items:center;}
+.related-mini img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;}
+.related-mini a{font-weight:700;font-size:.88rem;}
+.related-mini small{color:var(--ink-soft);}
+
+/* ---------- footer ---------- */
+footer.site-footer{background:var(--forest);color:rgba(255,255,255,.82);padding-top:80px;}
+footer.site-footer h3{color:var(--white);font-family:var(--font-display);font-size:1.1rem;margin-bottom:22px;}
+footer.site-footer .brand .word{color:var(--white);}
+footer.site-footer .brand .mark{background:var(--gold);color:var(--forest);}
+footer.site-footer p{color:rgba(255,255,255,.68);}
+footer.site-footer ul li{margin-bottom:12px;}
+footer.site-footer ul li a{color:rgba(255,255,255,.72);font-size:.92rem;}
+footer.site-footer ul li a:hover{color:var(--gold);}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.3fr;gap:40px;padding-bottom:50px;}
+@media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:560px){.foot-grid{grid-template-columns:1fr;}}
+.foot-social{display:flex;gap:12px;margin-top:20px;}
+.foot-social a{
+  width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);
+  display:flex;align-items:center;justify-content:center;color:var(--white);
+}
+.foot-social a:hover{background:var(--gold);color:var(--forest);}
+.foot-contact li{display:flex;gap:10px;font-size:.9rem;margin-bottom:16px;color:rgba(255,255,255,.75);}
+.foot-contact i{color:var(--gold);margin-top:3px;}
+.foot-newsletter{display:flex;gap:0;margin-top:16px;}
+.foot-newsletter input{
+  flex:1;padding:13px 16px;border-radius:999px 0 0 999px;border:none;font-family:var(--font-body);
+}
+.foot-newsletter button{
+  padding:0 20px;border-radius:0 999px 999px 0;border:none;background:var(--terracotta);color:var(--white);cursor:pointer;
+}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.12);padding:22px 0;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:.85rem;color:rgba(255,255,255,.6);
+}
+.foot-bottom a{color:rgba(255,255,255,.6);margin-left:16px;}
+.foot-bottom a:hover{color:var(--gold);}
+
+/* ---------- whatsapp float ---------- */
+.wa-float{
+  position:fixed;bottom:26px;right:26px;z-index:900;
+  background:#25D366;color:var(--white);width:58px;height:58px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 10px 26px -8px rgba(0,0,0,.45);
+}
+/* ---------- accessibility utility ---------- */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ---------- reading progress bar ---------- */
+.reading-progress{position:fixed;top:0;left:0;height:3px;background:var(--terracotta);width:0%;z-index:9999;transition:width .1s linear;}
+
+/* ---------- copy link button ---------- */
+.share-row .copy-link{cursor:pointer;position:relative;}
+.share-row .copy-link.copied::after{
+  content:"Tautan disalin!";position:absolute;bottom:120%;left:50%;transform:translateX(-50%);
+  background:var(--forest);color:var(--white);font-size:.72rem;padding:4px 10px;border-radius:6px;white-space:nowrap;
+}
+
+/* ---------- destinasi search ---------- */
+.dest-search{position:relative;flex:1;min-width:220px;max-width:320px;margin-left:auto;}
+.dest-search input{
+  width:100%;padding:10px 16px 10px 38px;border-radius:999px;border:1px solid var(--line);
+  font-family:var(--font-body);font-size:.9rem;background:var(--white);color:var(--ink);
+}
+.dest-search input:focus{outline:none;border-color:var(--forest-light);}
+.dest-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-soft);}
+.dest-empty{display:none;text-align:center;padding:40px 0;color:var(--ink-soft);}
+.dest-empty.show{display:block;}
+
+/* ---------- recently viewed strip ---------- */
+.recently-viewed{margin:30px 0 0;}
+.recently-viewed h6{font-family:var(--font-display);color:var(--forest);font-size:1rem;margin-bottom:14px;}
+.recently-viewed .rv-row{display:flex;gap:14px;flex-wrap:wrap;}
+.recently-viewed .rv-item{
+  display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);
+  border-radius:999px;padding:6px 16px 6px 6px;text-decoration:none;color:var(--ink);font-size:.85rem;
+}
+.recently-viewed .rv-item img{width:34px;height:34px;border-radius:50%;object-fit:cover;}
+.recently-viewed .rv-item:hover{border-color:var(--forest-light);}
+
+.scroll-top{
+  position:fixed;bottom:26px;left:26px;z-index:900;
+  background:var(--forest);color:var(--white);width:46px;height:46px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+  opacity:0;pointer-events:none;transition:.25s;
+  border:none;padding:0;cursor:pointer;
+}
+.scroll-top.show{opacity:1;pointer-events:auto;}
+
+/* ---------- misc ---------- */
+.badge-pill{
+  display:inline-block;background:var(--cream-2);color:var(--forest);
+  padding:6px 16px;border-radius:999px;font-size:.78rem;font-weight:700;margin:0 6px 10px 0;
+}
+.notice-box{
+  background:var(--cream-2);border-left:4px solid var(--terracotta);
+  border-radius:var(--radius-sm);padding:18px 22px;font-size:.92rem;color:var(--ink-soft);margin:24px 0;
+}
+.reveal{opacity:0;transform:translateY(24px);transition:.6s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+.error-page{min-height:80vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:76px;}
+.error-page .code{font-family:var(--font-display);font-size:7rem;color:var(--forest);line-height:1;}
+</style>
   
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TouristAttraction", "name": "Museum Musik Indonesia", "description": "Satu-satunya museum musik di Indonesia, menyimpan ribuan koleksi piringan hitam, kaset, dan memorabilia musik nusantara.", "image": "https://jelajah-malang.vercel.app/assets/img/museum-musik.webp", "url": "https://jelajah-malang.vercel.app/museum-musik-indonesia.html", "address": {"@type": "PostalAddress", "addressLocality": "Kota Malang", "addressRegion": "Jawa Timur", "addressCountry": "ID"}, "geo": {"@type": "GeoCoordinates", "latitude": -7.9666, "longitude": 112.6326}, "isAccessibleForFree": true}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://jelajah-malang.vercel.app/index.html"}, {"@type": "ListItem", "position": 2, "name": "Destinasi", "item": "https://jelajah-malang.vercel.app/destinasi.html"}, {"@type": "ListItem", "position": 3, "name": "Museum Musik Indonesia"}]}</script>
@@ -70,7 +615,7 @@
         </ul>
       </nav>
       <div class="header-cta">
-        <a href="https://wa.me/6281234567890?text=Halo%20Jelajah%20Malang%2C%20saya%20ingin%20bertanya%20seputar%20wisata%20Kota%20Malang." class="btn btn-primary btn-sm" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> <span>Tanya Admin</span></a>
+        <a href="https://wa.me/6281234567890?text=Halo%20Jelajah%20Malang%2C%20saya%20ingin%20bertanya%20seputar%20wisata%20Kota%20Malang." class="btn btn-primary btn-sm" target="_blank" rel="noopener" aria-label="Tanya Admin melalui WhatsApp"><i class="bi bi-whatsapp"></i> <span>Tanya Admin</span></a>
         <button class="mobile-toggle" aria-label="Buka menu"><i class="bi bi-list"></i></button>
       </div>
     </div>
@@ -91,7 +636,7 @@
       <div class="container">
         <div class="row g-5">
           <div class="col-lg-8">
-            <img src="assets/img/museum-musik-2.webp" alt="Museum Musik Indonesia" class="reveal" style="border-radius:var(--radius-lg);box-shadow:var(--shadow-tight);margin-bottom:34px;" loading="lazy">
+            <img src="assets/img/museum-musik-2.webp" width="1100" height="760" alt="Museum Musik Indonesia" class="reveal" style="border-radius:var(--radius-lg);box-shadow:var(--shadow-tight);margin-bottom:34px;" loading="lazy">
             <div class="detail-meta">
               <div class="item"><i class="bi bi-geo-alt"></i><div><b>Lokasi</b><span>Jl. Nusakambangan No. 19, Kec. Klojen, Kota Malang</span></div></div>
               <div class="item"><i class="bi bi-clock"></i><div><b>Jam Buka</b><span>09.00 &ndash; 16.00 WIB (Selasa &ndash; Minggu)</span></div></div>
@@ -102,7 +647,7 @@
               <p>Museum ini digagas oleh komunitas pencinta musik yang prihatin dengan banyaknya arsip musik lawas yang hilang begitu saja seiring waktu. Berkat semangat itu, ribuan koleksi berhasil dikumpulkan dan dirawat agar tetap bisa dinikmati generasi berikutnya.</p><p>Di dalamnya, pengunjung dapat menjumpai koleksi piringan hitam dari musisi legendaris Indonesia, poster konser lawas, alat musik antik, hingga perangkat pemutar musik dari berbagai era &mdash; mulai dari gramofon hingga pemutar kaset jadul.</p><p>Yang membuat kunjungan semakin berkesan, beberapa area museum memungkinkan pengunjung mendengarkan langsung koleksi musik lawas menggunakan perangkat pemutar original, memberikan pengalaman nostalgia yang otentik.</p><p>Museum ini menjadi bukti bahwa Kota Malang tidak hanya kaya akan destinasi alam dan sejarah kolonial, tetapi juga memiliki warisan budaya populer yang layak dilestarikan dan dikenalkan lebih luas.</p>
             </article>
             <div class="notice-box"><i class="bi bi-info-circle"></i> Estimasi durasi kunjungan: <strong>1 jam</strong>. Sesuaikan dengan rute perjalanan Anda yang lain di sekitar Budaya &amp; Religi.</div>
-            <h3>Tips Berkunjung</h3>
+            <h2>Tips Berkunjung</h2>
             <ul class="feature-list" style="list-style:none;padding:0;"><li><i class='bi bi-check2-circle'></i> Museum dikelola secara swadaya oleh komunitas, sehingga donasi sukarela sangat membantu perawatan koleksi.</li><li><i class='bi bi-check2-circle'></i> Tanyakan kepada pengelola untuk memutar koleksi piringan hitam favorit Anda.</li><li><i class='bi bi-check2-circle'></i> Cocok dikombinasikan dengan kunjungan ke Kayutangan Heritage karena lokasinya berdekatan.</li><li><i class='bi bi-check2-circle'></i> Museum tutup setiap hari Senin.</li></ul>
             <div class="share-row">
               <span style="font-weight:700;color:var(--forest);">Bagikan:</span>
@@ -113,7 +658,7 @@
           </div>
           <div class="col-lg-4">
             <div class="sidebar-card">
-              <h5>Info Singkat</h5>
+              <h3>Info Singkat</h3>
               <ul class="sidebar-list">
                 <li>Kategori <span>Budaya &amp; Religi</span></li>
                 <li>Tiket <span>Gratis (donasi sukarela)</span></li>
@@ -123,24 +668,24 @@
               <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20ingin%20bertanya%20seputar%20Museum%20Musik%20Indonesia." class="btn btn-primary btn-block" style="margin-top:18px;" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> Tanya Seputar Lokasi</a>
             </div>
             <div class="sidebar-card">
-              <h5>Lokasi di Peta</h5>
+              <h3>Lokasi di Peta</h3>
               <div class="map-frame">
                 <iframe src="https://www.google.com/maps?q=Museum+Musik+Indonesia+Malang&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
               </div>
             </div>
             <div class="sidebar-card">
-              <h5>Destinasi Terkait</h5>
+              <h3>Destinasi Terkait</h3>
               
         <div class="related-mini">
-          <img src="assets/img/alun-alun-tugu.webp" alt="Alun-Alun Tugu Malang">
+          <img src="assets/img/alun-alun-tugu.webp" width="1200" height="675" alt="Alun-Alun Tugu Malang">
           <div><a href="alun-alun-tugu.html">Alun-Alun Tugu Malang</a><br><small>Sejarah &amp; Kolonial</small></div>
         </div>
         <div class="related-mini">
-          <img src="assets/img/kampung-warna-warni.webp" alt="Kampung Warna-Warni Jodipan">
+          <img src="assets/img/kampung-warna-warni.webp" width="544" height="441" alt="Kampung Warna-Warni Jodipan">
           <div><a href="kampung-warna-warni-jodipan.html">Kampung Warna-Warni Jodipan</a><br><small>Kampung Tematik</small></div>
         </div>
         <div class="related-mini">
-          <img src="assets/img/kayutangan-heritage.webp" alt="Kampung Heritage Kayutangan">
+          <img src="assets/img/kayutangan-heritage.webp" width="1024" height="768" alt="Kampung Heritage Kayutangan">
           <div><a href="kampung-heritage-kayutangan.html">Kampung Heritage Kayutangan</a><br><small>Sejarah &amp; Kolonial</small></div>
         </div>
             </div>
@@ -164,7 +709,7 @@
           </div>
         </div>
         <div>
-          <h5>Jelajahi</h5>
+          <h3>Jelajahi</h3>
           <ul>
             <li><a href="index.html">Beranda</a></li>
             <li><a href="tentang.html">Tentang</a></li>
@@ -174,7 +719,7 @@
           </ul>
         </div>
         <div>
-          <h5>Destinasi Populer</h5>
+          <h3>Destinasi Populer</h3>
           <ul>
             <li><a href="alun-alun-tugu.html">Alun-Alun Tugu Malang</a></li>
 <li><a href="kampung-warna-warni-jodipan.html">Kampung Warna-Warni Jodipan</a></li>
@@ -183,7 +728,7 @@
           </ul>
         </div>
         <div>
-          <h5>Berlangganan</h5>
+          <h3>Berlangganan</h3>
           <p>Dapatkan rekomendasi destinasi &amp; tips liburan Malang terbaru langsung ke email Anda.</p>
           <form data-static-form data-success-msg="Terima kasih telah berlangganan!" onsubmit="return false;">
             <div class="foot-newsletter">
@@ -211,9 +756,8 @@
   </footer>
 
   <a href="https://wa.me/6281234567890?text=Halo%20Jelajah%20Malang%2C%20saya%20ingin%20bertanya%20seputar%20wisata%20Kota%20Malang." class="wa-float" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><i class="bi bi-whatsapp"></i></a>
-  <a href="javascript:void(0)" class="scroll-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></a>
+  <button type="button" class="scroll-top" aria-label="Kembali ke atas"><i class="bi bi-arrow-up"></i></button>
 
-  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

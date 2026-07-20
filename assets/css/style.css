@@ -76,8 +76,8 @@ section{padding:96px 0;}
   border:2px solid transparent;cursor:pointer;
   transition:.25s ease;white-space:nowrap;
 }
-.btn-primary{background:var(--terracotta);color:var(--white);}
-.btn-primary:hover{background:var(--terracotta-dark);transform:translateY(-2px);}
+.btn-primary{background:var(--terracotta-dark);color:var(--white);}
+.btn-primary:hover{background:#7a3a19;transform:translateY(-2px);}
 .btn-outline{border-color:var(--forest);color:var(--forest);background:transparent;}
 .btn-outline:hover{background:var(--forest);color:var(--white);transform:translateY(-2px);}
 .btn-light{background:var(--cream);color:var(--forest);}
@@ -209,7 +209,7 @@ section{padding:96px 0;}
   display:flex;align-items:center;justify-content:center;
   color:var(--terracotta);font-size:1.5rem;margin-bottom:20px;
 }
-.feature-card h4{font-size:1.15rem;}
+.feature-card h3{font-size:1.15rem;}
 .feature-card p{color:var(--ink-soft);font-size:.95rem;margin-bottom:0;}
 
 /* ---------- destination cards ---------- */
@@ -240,7 +240,7 @@ section{padding:96px 0;}
   font-weight:700;letter-spacing:.03em;
 }
 .dest-card .body{padding:24px;flex:1;display:flex;flex-direction:column;}
-.dest-card h4{font-size:1.2rem;margin-bottom:8px;}
+.dest-card h3{font-size:1.2rem;margin-bottom:8px;}
 .dest-card p{color:var(--ink-soft);font-size:.92rem;flex:1;}
 .dest-card .meta{
   display:flex;align-items:center;justify-content:space-between;
@@ -306,15 +306,16 @@ section{padding:96px 0;}
 .testi-slide i.bi-quote{font-size:2rem;color:var(--gold);}
 .testi-slide p{font-size:1.1rem;color:var(--ink-soft);font-style:italic;}
 .testi-slide img{width:64px;height:64px;border-radius:50%;margin:0 auto 14px;}
-.testi-slide h5{margin-bottom:2px;}
+.testi-slide h3{margin-bottom:2px;}
 .testi-slide span{font-size:.85rem;color:var(--ink-soft);}
 .testi-stars{color:var(--gold);margin-bottom:14px;}
-.testi-dots{display:flex;justify-content:center;gap:10px;margin-top:26px;}
+.testi-dots{display:flex;justify-content:center;gap:6px;margin-top:26px;}
 .testi-dots button{
-  width:10px;height:10px;border-radius:50%;border:none;background:var(--line);
-  cursor:pointer;padding:0;
+  width:24px;height:24px;border-radius:50%;border:none;background:transparent;
+  cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center;
 }
-.testi-dots button.active{background:var(--terracotta);}
+.testi-dots button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--line);transition:.2s;}
+.testi-dots button.active::before{background:var(--terracotta);}
 
 /* ---------- FAQ accordion ---------- */
 .faq-tabs{display:flex;gap:10px;margin-bottom:30px;flex-wrap:wrap;}
@@ -357,7 +358,7 @@ section{padding:96px 0;}
 .blog-card .thumb img{width:100%;height:100%;object-fit:cover;}
 .blog-card .body{padding:24px;}
 .blog-card .meta{display:flex;gap:16px;font-size:.78rem;color:var(--ink-soft);margin-bottom:10px;}
-.blog-card h4{font-size:1.15rem;}
+.blog-card h3{font-size:1.15rem;}
 .blog-card p{color:var(--ink-soft);font-size:.92rem;}
 .blog-card .readmore{font-weight:700;font-size:.85rem;color:var(--terracotta-dark);}
 
@@ -390,7 +391,7 @@ article.article-body blockquote{
   content:"";position:absolute;left:-42px;top:2px;width:14px;height:14px;
   border-radius:50%;background:var(--terracotta);border:3px solid var(--cream);
 }
-.timeline-item h4{font-size:1.05rem;margin-bottom:4px;}
+.timeline-item h3{font-size:1.05rem;margin-bottom:4px;}
 .timeline-item span.yr{color:var(--terracotta-dark);font-weight:700;font-size:.85rem;}
 .timeline-item p{color:var(--ink-soft);margin-bottom:0;}
 
@@ -411,7 +412,7 @@ label{font-weight:700;font-size:.85rem;color:var(--forest);margin-bottom:6px;dis
 @media (max-width:768px){.info-grid{grid-template-columns:1fr;}}
 .info-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-md);padding:28px;text-align:center;}
 .info-card i{font-size:1.6rem;color:var(--terracotta);margin-bottom:12px;display:block;}
-.info-card h5{margin-bottom:6px;}
+.info-card h3{margin-bottom:6px;}
 .info-card p{color:var(--ink-soft);font-size:.9rem;margin-bottom:0;}
 
 .map-frame{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-tight);border:1px solid var(--line);}
@@ -428,7 +429,7 @@ label{font-weight:700;font-size:.85rem;color:var(--forest);margin-bottom:6px;dis
 .page-hero .detail-meta span{color:rgba(255,255,255,.78);}
 
 .sidebar-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px;margin-bottom:24px;}
-.sidebar-card h5{font-size:1rem;margin-bottom:16px;}
+.sidebar-card h3{font-size:1rem;margin-bottom:16px;}
 .sidebar-list li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.9rem;}
 .sidebar-list li:last-child{border-bottom:none;}
 .sidebar-list span{color:var(--ink-soft);}
@@ -439,7 +440,7 @@ label{font-weight:700;font-size:.85rem;color:var(--forest);margin-bottom:6px;dis
 
 /* ---------- footer ---------- */
 footer.site-footer{background:var(--forest);color:rgba(255,255,255,.82);padding-top:80px;}
-footer.site-footer h5{color:var(--white);font-family:var(--font-display);font-size:1.1rem;margin-bottom:22px;}
+footer.site-footer h3{color:var(--white);font-family:var(--font-display);font-size:1.1rem;margin-bottom:22px;}
 footer.site-footer .brand .word{color:var(--white);}
 footer.site-footer .brand .mark{background:var(--gold);color:var(--forest);}
 footer.site-footer p{color:rgba(255,255,255,.68);}
@@ -479,6 +480,12 @@ footer.site-footer ul li a:hover{color:var(--gold);}
   display:flex;align-items:center;justify-content:center;font-size:1.6rem;
   box-shadow:0 10px 26px -8px rgba(0,0,0,.45);
 }
+/* ---------- accessibility utility ---------- */
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
 /* ---------- reading progress bar ---------- */
 .reading-progress{position:fixed;top:0;left:0;height:3px;background:var(--terracotta);width:0%;z-index:9999;transition:width .1s linear;}
 
@@ -516,6 +523,7 @@ footer.site-footer ul li a:hover{color:var(--gold);}
   background:var(--forest);color:var(--white);width:46px;height:46px;border-radius:50%;
   display:flex;align-items:center;justify-content:center;font-size:1.2rem;
   opacity:0;pointer-events:none;transition:.25s;
+  border:none;padding:0;cursor:pointer;
 }
 .scroll-top.show{opacity:1;pointer-events:auto;}
 
