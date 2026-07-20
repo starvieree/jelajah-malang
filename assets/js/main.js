@@ -158,4 +158,142 @@ document.addEventListener('DOMContentLoaded', function () {
   var st = document.querySelector('.scroll-top');
   if (st) st.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 
+  /* ---------- dynamic footer year ---------- */
+  document.querySelectorAll('#foot-year').forEach(function (el) {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- reading progress bar + accurate reading time ---------- */
+  var article = document.querySelector('.article-body');
+  if (article) {
+    var bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    document.body.appendChild(bar);
+    window.addEventListener('scroll', function () {
+      var rect = article.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      var scrolled = Math.min(Math.max(-rect.top, 0), total);
+      var pct = total > 0 ? (scrolled / total) * 100 : 0;
+      bar.style.width = pct + '%';
+    });
+
+    var wordCount = article.textContent.trim().split(/\s+/).length;
+    var minutes = Math.max(1, Math.round(wordCount / 200));
+    document.querySelectorAll('.detail-meta .item').forEach(function (item) {
+      var label = item.querySelector('b');
+      if (label && label.textContent.indexOf('Waktu Baca') !== -1) {
+        var span = item.querySelector('span');
+        if (span) span.textContent = minutes + ' menit baca';
+      }
+    });
+  }
+
+  /* ---------- copy link button (added dynamically next to share icons) ---------- */
+  document.querySelectorAll('.share-row').forEach(function (row) {
+    var btn = document.createElement('a');
+    btn.href = '#';
+    btn.className = 'copy-link';
+    btn.setAttribute('aria-label', 'Salin tautan');
+    btn.innerHTML = '<i class="bi bi-link-45deg"></i>';
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = window.location.href;
+      var done = function () {
+        btn.classList.add('copied');
+        setTimeout(function () { btn.classList.remove('copied'); }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done).catch(done);
+      } else {
+        var tmp = document.createElement('input');
+        document.body.appendChild(tmp);
+        tmp.value = url; tmp.select(); document.execCommand('copy');
+        document.body.removeChild(tmp);
+        done();
+      }
+    });
+    row.appendChild(btn);
+  });
+
+  /* ---------- destinasi: text search combined with category filter ---------- */
+  var destToolbar = document.querySelector('.dest-toolbar');
+  if (destToolbar) {
+    var searchWrap = document.createElement('div');
+    searchWrap.className = 'dest-search';
+    searchWrap.innerHTML = '<i class="bi bi-search"></i><input type="search" id="destSearchInput" placeholder="Cari nama destinasi...">';
+    destToolbar.appendChild(searchWrap);
+
+    var searchInput = searchWrap.querySelector('input');
+    var grid = document.querySelector(destToolbar.dataset.target);
+    var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('[data-cat]')) : [];
+
+    var emptyState = document.createElement('div');
+    emptyState.className = 'dest-empty';
+    emptyState.textContent = 'Tidak ada destinasi yang cocok dengan pencarian Anda.';
+    if (grid) grid.insertAdjacentElement('afterend', emptyState);
+
+    function applyFilters() {
+      var activeBtn = destToolbar.querySelector('button.active');
+      var cat = activeBtn ? activeBtn.dataset.filter : 'semua';
+      var q = searchInput.value.trim().toLowerCase();
+      var visibleCount = 0;
+      cards.forEach(function (card) {
+        var name = (card.querySelector('h4') || {}).textContent || '';
+        var matchesCat = cat === 'semua' || card.dataset.cat === cat;
+        var matchesSearch = name.toLowerCase().indexOf(q) !== -1;
+        var show = matchesCat && matchesSearch;
+        card.style.display = show ? '' : 'none';
+        if (show) visibleCount++;
+      });
+      emptyState.classList.toggle('show', visibleCount === 0);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+    destToolbar.querySelectorAll('button').forEach(function (btn) {
+      btn.addEventListener('click', applyFilters);
+    });
+  }
+
+  /* ---------- recently viewed destinations (localStorage) ---------- */
+  (function () {
+    var STORAGE_KEY = 'jm_recently_viewed';
+
+    function getStore() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch (e) { return []; }
+    }
+    function setStore(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    // Halaman detail destinasi: tandai sebagai dilihat
+    var isDestinationDetail = /^(alun-alun-tugu|hutan-kota-malabar|ijen-boulevard|kampung-heritage-kayutangan|kampung-warna-warni-jodipan|klenteng-eng-an-kiong|museum-brawijaya|museum-musik-indonesia)\.html$/;
+    var path = window.location.pathname.split('/').pop() || 'index.html';
+    if (isDestinationDetail.test(path)) {
+      var h1 = document.querySelector('.page-hero h1');
+      var heroImg = document.querySelector('main img');
+      if (h1) {
+        var entry = { url: path, name: h1.textContent.trim(), img: heroImg ? heroImg.getAttribute('src') : '' };
+        var list = getStore().filter(function (it) { return it.url !== path; });
+        list.unshift(entry);
+        setStore(list.slice(0, 4));
+      }
+    }
+
+    // Halaman destinasi.html: tampilkan strip "Terakhir Dilihat"
+    if (path === 'destinasi.html') {
+      var list2 = getStore();
+      if (list2.length) {
+        var heroSection = document.querySelector('.page-hero .container');
+        var wrap = document.createElement('div');
+        wrap.className = 'recently-viewed';
+        var rowHtml = list2.map(function (it) {
+          return '<a class="rv-item" href="' + it.url + '"><img src="' + it.img + '" alt="' + it.name + '">' + it.name + '</a>';
+        }).join('');
+        wrap.innerHTML = '<h6>Terakhir Anda Lihat</h6><div class="rv-row">' + rowHtml + '</div>';
+        if (heroSection) heroSection.appendChild(wrap);
+      }
+    }
+  })();
+
 });

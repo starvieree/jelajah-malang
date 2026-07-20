@@ -479,6 +479,38 @@ footer.site-footer ul li a:hover{color:var(--gold);}
   display:flex;align-items:center;justify-content:center;font-size:1.6rem;
   box-shadow:0 10px 26px -8px rgba(0,0,0,.45);
 }
+/* ---------- reading progress bar ---------- */
+.reading-progress{position:fixed;top:0;left:0;height:3px;background:var(--terracotta);width:0%;z-index:9999;transition:width .1s linear;}
+
+/* ---------- copy link button ---------- */
+.share-row .copy-link{cursor:pointer;position:relative;}
+.share-row .copy-link.copied::after{
+  content:"Tautan disalin!";position:absolute;bottom:120%;left:50%;transform:translateX(-50%);
+  background:var(--forest);color:var(--white);font-size:.72rem;padding:4px 10px;border-radius:6px;white-space:nowrap;
+}
+
+/* ---------- destinasi search ---------- */
+.dest-search{position:relative;flex:1;min-width:220px;max-width:320px;margin-left:auto;}
+.dest-search input{
+  width:100%;padding:10px 16px 10px 38px;border-radius:999px;border:1px solid var(--line);
+  font-family:var(--font-body);font-size:.9rem;background:var(--white);color:var(--ink);
+}
+.dest-search input:focus{outline:none;border-color:var(--forest-light);}
+.dest-search i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--ink-soft);}
+.dest-empty{display:none;text-align:center;padding:40px 0;color:var(--ink-soft);}
+.dest-empty.show{display:block;}
+
+/* ---------- recently viewed strip ---------- */
+.recently-viewed{margin:30px 0 0;}
+.recently-viewed h6{font-family:var(--font-display);color:var(--forest);font-size:1rem;margin-bottom:14px;}
+.recently-viewed .rv-row{display:flex;gap:14px;flex-wrap:wrap;}
+.recently-viewed .rv-item{
+  display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line);
+  border-radius:999px;padding:6px 16px 6px 6px;text-decoration:none;color:var(--ink);font-size:.85rem;
+}
+.recently-viewed .rv-item img{width:34px;height:34px;border-radius:50%;object-fit:cover;}
+.recently-viewed .rv-item:hover{border-color:var(--forest-light);}
+
 .scroll-top{
   position:fixed;bottom:26px;left:26px;z-index:900;
   background:var(--forest);color:var(--white);width:46px;height:46px;border-radius:50%;
