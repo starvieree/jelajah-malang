@@ -281,19 +281,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     // Halaman destinasi.html: tampilkan strip "Terakhir Dilihat"
-    if (path === 'destinasi.html') {
-      var list2 = getStore();
-      if (list2.length) {
-        var heroSection = document.querySelector('.page-hero .container');
-        var wrap = document.createElement('div');
-        wrap.className = 'recently-viewed';
-        var rowHtml = list2.map(function (it) {
-          return '<a class="rv-item" href="' + it.url + '"><img src="' + it.img + '" alt="' + it.name + '">' + it.name + '</a>';
-        }).join('');
-        wrap.innerHTML = '<h6>Terakhir Anda Lihat</h6><div class="rv-row">' + rowHtml + '</div>';
-        if (heroSection) heroSection.appendChild(wrap);
-      }
-    }
+    // if (path === 'destinasi.html') {
+    //   var list2 = getStore();
+    //   if (list2.length) {
+    //     var heroSection = document.querySelector('.page-hero .container');
+    //     var wrap = document.createElement('div');
+    //     wrap.className = 'recently-viewed';
+    //     var rowHtml = list2.map(function (it) {
+    //       return '<a class="rv-item" href="' + it.url + '"><img src="' + it.img + '" alt="' + it.name + '">' + it.name + '</a>';
+    //     }).join('');
+    //     wrap.innerHTML = '<h6>Terakhir Anda Lihat</h6><div class="rv-row">' + rowHtml + '</div>';
+    //     if (heroSection) heroSection.appendChild(wrap);
+    //   }
+    // }
   })();
 
 });
