@@ -13,6 +13,18 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 
   if (toggle && navmenu) {
+    // Tambahkan tombol close (X) di dalam sidebar
+    var closeBtn = document.createElement('button');
+    closeBtn.className = 'mobile-close';
+    closeBtn.setAttribute('aria-label', 'Tutup menu');
+    closeBtn.innerHTML = '<i class="bi bi-x-lg"></i>';
+    navmenu.insertBefore(closeBtn, navmenu.firstChild);
+
+    closeBtn.addEventListener('click', function () {
+      navmenu.classList.remove('open');
+      toggle.innerHTML = '<i class="bi bi-list"></i>';
+    });
+
     toggle.addEventListener('click', function () {
       navmenu.classList.toggle('open');
       toggle.innerHTML = navmenu.classList.contains('open') ? '<i class="bi bi-x-lg"></i>' : '<i class="bi bi-list"></i>';

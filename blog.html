@@ -171,6 +171,8 @@ section{padding:96px 0;}
 .header-cta{display:flex;align-items:center;gap:18px;}
 .mobile-toggle{display:none;font-size:1.5rem;color:var(--forest);cursor:pointer;background:none;border:none;}
 
+.mobile-close{display:none;}
+
 @media (max-width:991px){
   .navmenu{
     position:fixed;top:0;right:0;bottom:0;left:30%;background:var(--forest);
@@ -182,6 +184,7 @@ section{padding:96px 0;}
   .navmenu a{color:var(--cream);font-size:1.1rem;}
   .mobile-toggle{display:block;}
   .header-cta .btn-primary{padding:10px 16px;font-size:.82rem;}
+  .mobile-close{display:block;position:absolute;top:24px;right:24px;font-size:1.8rem;color:var(--white);background:none;border:none;cursor:pointer;}
 }
 @media (max-width:480px){
   .brand .word{font-size:1.05rem;}
@@ -217,10 +220,12 @@ section{padding:96px 0;}
 }
 .home-hero .lead{color:rgba(255,255,255,.88);font-size:1.15rem;max-width:560px;}
 .home-hero .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:30px;}
+@media (max-width:480px){ .home-hero .hero-actions{flex-direction:row; flex-wrap:nowrap;} .home-hero .hero-actions .btn{flex:1; padding:12px 10px; font-size:0.8rem; justify-content:center;} }
 .hero-stats{
   display:flex;gap:40px;margin-top:64px;flex-wrap:wrap;
   border-top:1px solid rgba(255,255,255,.22);padding-top:28px;
 }
+@media (max-width:480px){ .hero-stats{flex-direction:row; flex-wrap:nowrap; gap:10px; justify-content:space-between;} .hero-stats .stat{flex:1; text-align:center;} .hero-stats .stat b{font-size:1.4rem;} .hero-stats .stat span{font-size:0.7rem;} }
 .hero-stats .stat b{font-family:var(--font-display);font-size:2rem;color:var(--gold);display:block;}
 .hero-stats .stat span{font-size:.85rem;color:rgba(255,255,255,.8);}
 
@@ -264,6 +269,7 @@ section{padding:96px 0;}
 
 /* ---------- destination cards ---------- */
 .dest-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+@media (max-width:480px){ .dest-toolbar{justify-content:space-between;} .dest-toolbar button{flex:1; text-align:center; padding:9px 5px;} }
 .dest-toolbar button{
   padding:9px 20px;border-radius:999px;border:1.5px solid var(--line);
   background:var(--white);font-weight:600;font-size:.85rem;cursor:pointer;
@@ -394,7 +400,9 @@ section{padding:96px 0;}
 .cta-banner h2{color:var(--white);}
 .cta-banner p{color:rgba(255,255,255,.82);max-width:600px;margin-inline:auto;}
 .cta-banner .cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+@media (max-width:480px){ .cta-banner .cta-actions{flex-direction:row; flex-wrap:nowrap;} .cta-banner .cta-actions .btn{flex:1; padding:12px 10px; font-size:0.8rem; justify-content:center;} }
 .cta-stats{display:flex;justify-content:center;gap:56px;margin-top:50px;flex-wrap:wrap;}
+@media (max-width:480px){ .cta-stats{flex-direction:row; flex-wrap:nowrap; gap:10px; justify-content:space-between;} .cta-stats div{flex:1; text-align:center;} .cta-stats b{font-size:1.4rem;} .cta-stats span{font-size:0.7rem;} }
 .cta-stats b{font-family:var(--font-display);font-size:2.2rem;color:var(--gold);display:block;}
 .cta-stats span{font-size:.82rem;color:rgba(255,255,255,.75);}
 
@@ -548,6 +556,7 @@ footer.site-footer ul li a:hover{color:var(--gold);}
 
 /* ---------- destinasi search ---------- */
 .dest-search{position:relative;flex:1;min-width:220px;max-width:320px;margin-left:auto;}
+@media (max-width:480px){ .dest-search{max-width:100%; margin-left:0; margin-top:10px;} }
 .dest-search input{
   width:100%;padding:10px 16px 10px 38px;border-radius:999px;border:1px solid var(--line);
   font-family:var(--font-body);font-size:.9rem;background:var(--white);color:var(--ink);
@@ -721,15 +730,8 @@ footer.site-footer ul li a:hover{color:var(--gold);}
           </ul>
         </div>
         <div>
-          <h3>Berlangganan</h3>
-          <p>Dapatkan rekomendasi destinasi &amp; tips liburan Malang terbaru langsung ke email Anda.</p>
-          <form data-static-form data-success-msg="Terima kasih telah berlangganan!" onsubmit="return false;">
-            <div class="foot-newsletter">
-              <input type="email" required placeholder="Alamat email Anda" aria-label="Email">
-              <button type="submit" aria-label="Kirim"><i class="bi bi-send"></i></button>
-            </div>
-            <div class="form-msg"></div>
-          </form>
+          <h3>Kontak</h3>
+          <p>Hubungi kami untuk informasi lebih lanjut mengenai destinasi wisata di Kota Malang.</p>
           <ul class="foot-contact" style="margin-top:22px;">
             <li><i class="bi bi-geo-alt"></i> Kota Malang, Jawa Timur, Indonesia</li>
             <li><i class="bi bi-whatsapp"></i> <a href="https://wa.me/6281234567890?text=Halo%20Jelajah%20Malang%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">0812-3456-7890</a></li>
